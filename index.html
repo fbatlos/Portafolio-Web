@@ -5,52 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Francisco José Batista de los Santos | Desarrollador Backend Junior</title>
-    <meta name="description" content="Portafolio de Francisco José Batista de los Santos (Paco Batista): desarrollador backend junior (DAM) con experiencia en Java, Spring Boot, Kotlin y SQL.">
+    <meta name="description" content="Portafolio de Francisco José Batista de los Santos (Paco Batista): desarrollador backend junior (DAM) con experiencia en Java, Spring Boot, Kotlin, APIs REST, SQL y MongoDB.">
     <meta name="author" content="Francisco José Batista de los Santos">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0b0d10">
+    <meta name="theme-color" content="#0b0d10" id="theme-color-meta">
     <meta name="google-site-verification" content="V9QgSiKUlnUY0foyw1AYDyR2bO1hayaC3dq7-XpefSc">
     <link rel="canonical" href="https://fbatlos.github.io/Portafolio-Web/">
     <link rel="icon" type="image/jpeg" href="./img/perfilImg.jpg">
 
     <!-- Open Graph / Twitter -->
     <meta property="og:title" content="Francisco José Batista de los Santos | Desarrollador Backend Junior">
-    <meta property="og:description" content="Desarrollador backend junior (DAM) con experiencia en Java, Spring Boot, Kotlin y SQL.">
+    <meta property="og:description" content="Desarrollador backend junior (DAM) con experiencia en Java, Spring Boot, Kotlin, APIs REST y bases de datos.">
     <meta property="og:url" content="https://fbatlos.github.io/Portafolio-Web/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:image" content="https://fbatlos.github.io/Portafolio-Web/img/perfilImg.jpg">
     <meta name="twitter:card" content="summary">
 
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Francisco José Batista de los Santos",
+      "alternateName": "Paco Batista",
+      "jobTitle": "Desarrollador Backend Junior",
+      "url": "https://fbatlos.github.io/Portafolio-Web/",
+      "image": "https://fbatlos.github.io/Portafolio-Web/img/perfilImg.jpg",
+      "email": "mailto:franbati1705@gmail.com",
+      "sameAs": [
+        "https://github.com/fbatlos",
+        "https://www.linkedin.com/in/francisco-jos%C3%A9-batista-de-los-santos-4873212b0"
+      ],
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Universidad de Huelva" },
+        { "@type": "CollegeOrUniversity", "name": "Universidad de Cádiz" }
+      ],
+      "knowsAbout": ["Kotlin", "Java", "Spring Boot", "REST APIs", "Compose Multiplatform", "MongoDB", "PostgreSQL", "MySQL", "Docker", "TypeScript"]
+    }
+    </script>
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+                var theme = saved || (prefersLight ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.getElementById('theme-color-meta');
+                if (meta) { meta.setAttribute('content', theme === 'light' ? '#f6f8fb' : '#0b0d10'); }
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Signika:wght@300..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
 
-    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
     <header class="site-header">
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
         <div class="container nav-bar">
-            <a class="brand notranslate" translate="no" href="#inicio" aria-label="Inicio">Paco <span>Batista</span></a>
+            <a class="brand notranslate" translate="no" href="#inicio" aria-label="Inicio" data-i18n-aria="nav.homeAria">Paco <span>Batista</span></a>
 
-            <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-                <span></span><span></span><span></span>
-            </button>
-
-            <nav id="menu" class="nav-menu" aria-label="Principal">
+            <nav id="menu" class="nav-menu" aria-label="Principal" data-i18n-aria="nav.menuAria">
                 <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                    <li><a href="#conocimientos">Conocimientos</a></li>
-                    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+                    <li><a href="#inicio" data-nav="inicio" data-i18n="nav.home">Inicio</a></li>
+                    <li><a href="#sobre-mi" data-nav="sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+                    <li><a href="#trayectoria" data-nav="trayectoria" data-i18n="nav.journey">Trayectoria</a></li>
+                    <li><a href="#proyectos" data-nav="proyectos" data-i18n="nav.projects">Proyectos</a></li>
+                    <li><a href="#conocimientos" data-nav="conocimientos" data-i18n="nav.skills">Conocimientos</a></li>
+                    <li><a href="#contacto" data-nav="contacto" class="nav-cta" data-i18n="nav.contact">Contacto</a></li>
                     <li class="lang-item notranslate" translate="no">
                         <label class="sr-only" for="lang">Idioma / Language</label>
                         <select id="lang" aria-label="Idioma / Language">
                             <option value="es">🌐 Español</option>
-                            <option value="en">English</option>
+                            <option value="en">🇬🇧 English</option>
                             <option value="fr">Français</option>
                             <option value="de">Deutsch</option>
                             <option value="it">Italiano</option>
@@ -74,6 +110,22 @@
                     </li>
                 </ul>
             </nav>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar tema">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -83,25 +135,37 @@
         <section class="hero" id="inicio">
             <div class="container hero-grid">
                 <div class="hero-text">
-                    <p class="eyebrow">Desarrollador backend junior · DAM</p>
+                    <p class="status-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="hero.badge">Disponible para Backend Junior · Java / Kotlin / C#</span>
+                    </p>
+                    <p class="eyebrow" data-i18n="hero.eyebrow">Desarrollador backend junior · DAM</p>
                     <h1 class="notranslate" translate="no">Francisco José <span>Batista de los Santos</span></h1>
-                    <p class="lead">Construyo APIs REST y aplicaciones multiplataforma con Java, Spring Boot y Kotlin. Estudiante de Ingeniería Informática en la UHU.</p>
+                    <p class="lead" data-i18n="hero.lead">Construyo APIs REST robustas, integraciones con IA y aplicaciones multiplataforma con Java, Spring Boot y Kotlin. Estudiante de Ingeniería Informática en la UHU.</p>
+
+                    <ul class="hero-highlights notranslate" translate="no" aria-label="Especialidades principales" data-i18n-aria="hero.highlightsAria">
+                        <li>Spring Boot 3 &amp; Kotlin</li>
+                        <li>JWT (RSA) &amp; Stripe</li>
+                        <li>Compose Multiplatform</li>
+                        <li>SQL, MongoDB &amp; Docker</li>
+                    </ul>
 
                     <div class="hero-actions">
-                        <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
-                        <a class="btn btn-ghost" href="#contacto">Contactar</a>
+                        <a class="btn btn-primary" href="#proyectos" data-i18n="hero.ctaProjects">Ver proyectos</a>
+                        <a class="btn btn-ghost" href="#contacto" data-i18n="hero.ctaContact">Contactar</a>
+                        <button class="btn btn-ghost btn-copy" type="button" data-copy-email="franbati1705@gmail.com" data-i18n="hero.copyEmail">Copiar email</button>
                     </div>
 
-                    <ul class="social-list" aria-label="Redes">
-                        <li><a href="https://github.com/fbatlos" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="./img/github.svg" alt="" width="28" height="28"></a></li>
-                        <li><a href="https://www.linkedin.com/in/francisco-josé-batista-de-los-santos-4873212b0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="./img/linkedin.svg" alt="" width="28" height="28"></a></li>
-                        <li><a href="mailto:franbati1705@gmail.com" aria-label="Enviar correo"><img src="./img/message.svg" alt="" width="28" height="28"></a></li>
+                    <ul class="social-list" aria-label="Redes" data-i18n-aria="hero.socialAria">
+                        <li><a href="https://github.com/fbatlos" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="./img/github.svg" alt="" width="26" height="26"></a></li>
+                        <li><a href="https://www.linkedin.com/in/francisco-jos%C3%A9-batista-de-los-santos-4873212b0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="./img/linkedin.svg" alt="" width="26" height="26"></a></li>
+                        <li><a href="mailto:franbati1705@gmail.com" aria-label="Enviar correo" data-i18n-aria="hero.emailAria"><img src="./img/message.svg" alt="" width="26" height="26"></a></li>
                     </ul>
                 </div>
 
                 <div class="hero-photo">
                     <div class="photo-ring">
-                        <img src="./img/perfilImg.jpg" alt="Foto de Francisco José Batista de los Santos" width="260" height="260">
+                        <img src="./img/perfilImg.jpg" alt="Foto de Francisco José Batista de los Santos" data-i18n-alt="hero.photoAlt" width="260" height="260" fetchpriority="high">
                     </div>
                 </div>
             </div>
@@ -109,196 +173,272 @@
 
         <!-- Sobre mí -->
         <section class="section" id="sobre-mi">
+            <div class="container">
+                <h2 class="section-title"><span>01</span> <span data-i18n="about.title">Sobre mí</span></h2>
+
+                <div class="about-layout">
+                    <div class="about-copy">
+                        <p class="about-text" data-i18n="about.p1">Desarrollador backend junior (DAM) y estudiante de Ingeniería Informática en la Universidad de Huelva (UHU), con experiencia práctica en Java, Spring Boot, Kotlin y bases de datos relacionales y NoSQL.</p>
+                        <p class="about-text" data-i18n="about.p2">Durante mis prácticas en el Departamento de Robótica de la Universidad de Cádiz (UCA) mantuve scripts para dispositivos embebidos trabajando bajo flujo Git.</p>
+                        <p class="about-text" data-i18n="about.p3">Busco una oportunidad en desarrollo backend (Java, Kotlin o C#) donde aportar mi experiencia en APIs REST seguras, arquitectura limpia y pruebas automatizadas mientras sigo creciendo profesionalmente.</p>
+                    </div>
+
+                    <div class="pillar-grid">
+                        <article class="pillar-card">
+                            <h3 data-i18n="about.pillar1Title">APIs &amp; Seguridad</h3>
+                            <p data-i18n="about.pillar1Desc">Diseño de endpoints REST con Spring Boot 3, autenticación JWT con claves RSA, documentación OpenAPI/Swagger e integración de pagos con Stripe.</p>
+                        </article>
+                        <article class="pillar-card">
+                            <h3 data-i18n="about.pillar2Title">Multiplataforma</h3>
+                            <p data-i18n="about.pillar2Desc">Aplicaciones cliente en Kotlin Multiplatform y Jetpack Compose para Android y escritorio conectadas mediante Ktor y patrón MVVM.</p>
+                        </article>
+                        <article class="pillar-card">
+                            <h3 data-i18n="about.pillar3Title">IA &amp; Herramientas CLI</h3>
+                            <p data-i18n="about.pillar3Desc">Integración reactiva con Spring AI y Google Gemini, automatización con bots en TypeScript y utilidades CLI enfocadas a productividad.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trayectoria -->
+        <section class="section section-alt" id="trayectoria">
             <div class="container narrow">
-                <h2 class="section-title"><span>01</span> Sobre mí</h2>
-                <p class="about-text">Desarrollador backend junior (DAM) y estudiante de Ingeniería Informática en la UHU, con experiencia en Java, Spring Boot, Kotlin y SQL.</p>
-                <p class="about-text">En mis prácticas en el Departamento de Robótica de la Universidad de Cádiz mantuve scripts para dispositivos embebidos usando Git.</p>
-                <p class="about-text">Busco una oportunidad en desarrollo backend (Java, C# o Kotlin) para aportar mis conocimientos en APIs REST y bases de datos mientras continúo mi crecimiento profesional y académico.</p>
+                <h2 class="section-title"><span>02</span> <span data-i18n="journey.title">Experiencia y formación</span></h2>
+
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge" data-i18n="journey.item1Tag">Formación universitaria</span>
+                                <span class="timeline-period" data-i18n="journey.item1Date">En curso</span>
+                            </div>
+                            <h3 data-i18n="journey.item1Title">Grado en Ingeniería Informática</h3>
+                            <p class="timeline-org" data-i18n="journey.item1Org">Universidad de Huelva (UHU)</p>
+                            <p data-i18n="journey.item1Desc">Profundizando en arquitectura de computadores, algorítmica, ingeniería del software y sistemas distribuidos.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge" data-i18n="journey.item2Tag">Prácticas profesionales</span>
+                                <span class="timeline-period" data-i18n="journey.item2Date">UCA</span>
+                            </div>
+                            <h3 data-i18n="journey.item2Title">Desarrollador en Prácticas · Robótica</h3>
+                            <p class="timeline-org" data-i18n="journey.item2Org">Universidad de Cádiz · Departamento de Robótica</p>
+                            <p data-i18n="journey.item2Desc">Mantenimiento y evolución de scripts para dispositivos embebidos en entorno colaborativo con control de versiones Git.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge" data-i18n="journey.item3Tag">Titulación Superior</span>
+                                <span class="timeline-period">DAM</span>
+                            </div>
+                            <h3 data-i18n="journey.item3Title">Desarrollo de Aplicaciones Multiplataforma</h3>
+                            <p class="timeline-org" data-i18n="journey.item3Org">Proyecto Final (TFG): Librería Online Full-Stack</p>
+                            <p data-i18n="journey.item3Desc">Desarrollo completo de backend en Kotlin + Spring Boot 3 + MongoDB + Stripe y cliente Android/Desktop en Kotlin Multiplatform.</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- Proyectos -->
-        <section class="section section-alt" id="proyectos">
+        <section class="section" id="proyectos">
             <div class="container">
-                <h2 class="section-title"><span>02</span> Proyectos</h2>
+                <div class="section-head">
+                    <h2 class="section-title"><span>03</span> <span data-i18n="projects.title">Proyectos</span></h2>
 
-                <div class="project-grid">
+                    <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría" data-i18n-aria="projects.filterAria">
+                        <button class="filter-btn is-active" type="button" data-project-filter="all" aria-pressed="true" data-i18n="projects.filterAll">Todos (6)</button>
+                        <button class="filter-btn" type="button" data-project-filter="backend" aria-pressed="false" data-i18n="projects.filterBackend">Backend &amp; APIs</button>
+                        <button class="filter-btn" type="button" data-project-filter="multiplatform" aria-pressed="false" data-i18n="projects.filterMulti">Multiplataforma</button>
+                        <button class="filter-btn" type="button" data-project-filter="ai" aria-pressed="false" data-i18n="projects.filterAi">IA &amp; Bots</button>
+                        <button class="filter-btn" type="button" data-project-filter="tools" aria-pressed="false" data-i18n="projects.filterTools">CLI &amp; 3D</button>
+                    </div>
+                </div>
 
-                    <article class="card">
-                        <a class="card-media" href="https://github.com/fbatlos/KotlinLibreriaKMP" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                            <img src="./img/tfg-libreria.png" alt="" loading="lazy" width="600" height="340">
-                        </a>
-                        <div class="card-body">
-                            <h3>TFG · App de librería multiplataforma</h3>
-                            <p>Aplicación de librería lista para ejecutarse en Android, Apple y escritorio con Kotlin Multiplatform.</p>
-                            <ul class="tags">
-                                <li>Kotlin</li><li>Multiplatform</li><li>Compose</li>
-                            </ul>
-                            <a class="card-link" href="https://github.com/fbatlos/KotlinLibreriaKMP" target="_blank" rel="noopener noreferrer">Ver código en GitHub <span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
+                <div class="project-grid" id="project-grid">
 
-                    <article class="card">
+                    <article class="card" data-category="backend">
                         <a class="card-media" href="https://github.com/fbatlos/API_TFG_Libreria" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                             <img src="./img/demostracionSwagger.png" alt="" loading="lazy" width="600" height="340">
                         </a>
                         <div class="card-body">
-                            <h3>TFG · API REST de la librería</h3>
-                            <p>API backend del TFG, documentada con Swagger, que da servicio a la aplicación multiplataforma.</p>
-                            <ul class="tags">
-                                <li>Kotlin</li><li>Spring Boot</li><li>REST</li><li>Swagger</li>
+                            <h3 id="proj-title-1" data-i18n="projects.p1Title">TFG · API REST de Librería Online</h3>
+                            <p data-i18n="projects.p1Desc">Backend RESTful completo para gestión de catálogo, pedidos, autenticación JWT con firma RSA, pagos con Stripe, MongoDB y documentación Swagger.</p>
+                            <ul class="tags notranslate" translate="no">
+                                <li>Kotlin</li><li>Spring Boot 3</li><li>MongoDB</li><li>JWT (RSA)</li><li>Stripe</li>
                             </ul>
-                            <a class="card-link" href="https://github.com/fbatlos/API_TFG_Libreria" target="_blank" rel="noopener noreferrer">Ver código en GitHub <span aria-hidden="true">→</span></a>
+                            <a class="card-link" href="https://github.com/fbatlos/API_TFG_Libreria" target="_blank" rel="noopener noreferrer" aria-labelledby="proj-cta-1 proj-title-1"><span id="proj-cta-1" data-i18n="projects.viewRepo">Ver código en GitHub</span> <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
-                    <article class="card">
-                        <a class="card-media" href="https://github.com/fbatlos/SeguridadJWT_Kotlin" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                            <img src="./img/jwt-learning.png" alt="" loading="lazy" width="600" height="340">
+                    <article class="card" data-category="multiplatform">
+                        <a class="card-media" href="https://github.com/fbatlos/KotlinLibreriaKMP" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="./img/tfg-libreria.png" alt="" loading="lazy" width="600" height="340">
                         </a>
                         <div class="card-body">
-                            <h3>Seguridad con JWT en Kotlin</h3>
-                            <p>Proyecto de aprendizaje sobre autenticación y autorización con JSON Web Tokens.</p>
-                            <ul class="tags">
-                                <li>Kotlin</li><li>JWT</li><li>Seguridad</li>
+                            <h3 id="proj-title-2" data-i18n="projects.p2Title">TFG · App Multiplataforma (Android + Desktop)</h3>
+                            <p data-i18n="projects.p2Desc">Cliente multiplataforma construido con Kotlin y Compose Multiplatform, arquitectura MVVM, consumo de API con Ktor y autenticación JWT.</p>
+                            <ul class="tags notranslate" translate="no">
+                                <li>Kotlin</li><li>Compose Multiplatform</li><li>Ktor</li><li>MVVM</li>
                             </ul>
-                            <a class="card-link" href="https://github.com/fbatlos/SeguridadJWT_Kotlin" target="_blank" rel="noopener noreferrer">Ver código en GitHub <span aria-hidden="true">→</span></a>
+                            <a class="card-link" href="https://github.com/fbatlos/KotlinLibreriaKMP" target="_blank" rel="noopener noreferrer" aria-labelledby="proj-cta-2 proj-title-2"><span id="proj-cta-2" data-i18n="projects.viewRepo">Ver código en GitHub</span> <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="backend ai">
+                        <a class="card-media" href="https://github.com/fbatlos/spring-boot-kotlin-gemini-ai" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="./img/project-gemini-ai.svg" alt="" loading="lazy" width="600" height="340">
+                        </a>
+                        <div class="card-body">
+                            <h3 id="proj-title-3" data-i18n="projects.p3Title">Backend Reactivo con Spring AI &amp; Gemini</h3>
+                            <p data-i18n="projects.p3Desc">Servicio backend robusto y reactivo con Spring Boot 3, Kotlin y Java 21 diseñado para integrar capacidades de IA mediante Spring AI y Google Gemini.</p>
+                            <ul class="tags notranslate" translate="no">
+                                <li>Kotlin</li><li>Java 21</li><li>Spring Boot 3</li><li>Spring AI</li><li>Gemini</li>
+                            </ul>
+                            <a class="card-link" href="https://github.com/fbatlos/spring-boot-kotlin-gemini-ai" target="_blank" rel="noopener noreferrer" aria-labelledby="proj-cta-3 proj-title-3"><span id="proj-cta-3" data-i18n="projects.viewRepo">Ver código en GitHub</span> <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="tools">
+                        <a class="card-media" href="https://github.com/fbatlos/launch-kit-from-repo" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="./img/project-launch-kit.svg" alt="" loading="lazy" width="600" height="340">
+                        </a>
+                        <div class="card-body">
+                            <h3 id="proj-title-4" data-i18n="projects.p4Title">Launch Kit from Repo · CLI</h3>
+                            <p data-i18n="projects.p4Desc">Herramienta CLI local en TypeScript que transforma cualquier repositorio en assets de lanzamiento: imagen Open Graph, galería y borradores para Show HN, Reddit y Product Hunt.</p>
+                            <ul class="tags notranslate" translate="no">
+                                <li>TypeScript</li><li>CLI</li><li>Open Graph</li><li>Automation</li>
+                            </ul>
+                            <a class="card-link" href="https://github.com/fbatlos/launch-kit-from-repo" target="_blank" rel="noopener noreferrer" aria-labelledby="proj-cta-4 proj-title-4"><span id="proj-cta-4" data-i18n="projects.viewRepo">Ver código en GitHub</span> <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="tools">
+                        <a class="card-media" href="https://github.com/fbatlos/cofrelandia" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="./img/project-cofrelandia.svg" alt="" loading="lazy" width="600" height="340">
+                        </a>
+                        <div class="card-body">
+                            <h3 id="proj-title-5" data-i18n="projects.p5Title">Cofrelandia · Juego 3D Interactivo</h3>
+                            <p data-i18n="projects.p5Desc">Pueblo de Cofres: experiencia 3D en JavaScript impulsada en tiempo real por comandos y comentarios en directos de TikTok.</p>
+                            <ul class="tags notranslate" translate="no">
+                                <li>JavaScript</li><li>3D Web</li><li>Real-Time Events</li>
+                            </ul>
+                            <a class="card-link" href="https://github.com/fbatlos/cofrelandia" target="_blank" rel="noopener noreferrer" aria-labelledby="proj-cta-5 proj-title-5"><span id="proj-cta-5" data-i18n="projects.viewRepo">Ver código en GitHub</span> <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="ai">
+                        <a class="card-media" href="https://github.com/fbatlos/telegram-inline-ai-bot" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="./img/project-telegram-bot.svg" alt="" loading="lazy" width="600" height="340">
+                        </a>
+                        <div class="card-body">
+                            <h3 id="proj-title-6" data-i18n="projects.p6Title">Telegram Inline AI Bot</h3>
+                            <p data-i18n="projects.p6Desc">Bot de Telegram en TypeScript con soporte para consultas inline asistidas por inteligencia artificial directamente desde cualquier chat.</p>
+                            <ul class="tags notranslate" translate="no">
+                                <li>TypeScript</li><li>Telegram API</li><li>AI Bot</li>
+                            </ul>
+                            <a class="card-link" href="https://github.com/fbatlos/telegram-inline-ai-bot" target="_blank" rel="noopener noreferrer" aria-labelledby="proj-cta-6 proj-title-6"><span id="proj-cta-6" data-i18n="projects.viewRepo">Ver código en GitHub</span> <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
                 </div>
 
-                <p class="more"><a href="https://github.com/fbatlos?tab=repositories" target="_blank" rel="noopener noreferrer">Ver todos mis repositorios <span aria-hidden="true">→</span></a></p>
+                <p class="more"><a href="https://github.com/fbatlos?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.viewAll">Ver todos mis repositorios en GitHub</span> <span aria-hidden="true">→</span></a></p>
             </div>
         </section>
 
         <!-- Conocimientos -->
-        <section class="section" id="conocimientos">
+        <section class="section section-alt" id="conocimientos">
             <div class="container">
-                <h2 class="section-title"><span>03</span> Conocimientos</h2>
+                <div class="section-head">
+                    <h2 class="section-title"><span>04</span> <span data-i18n="skills.title">Conocimientos</span></h2>
 
-                <h3 class="group-title">Lenguajes, frameworks y bases de datos</h3>
-                <ul class="chips notranslate" translate="no">
-                    <li><img src="./img/file_type_kotlin_icon_130487.png" alt="" width="32" height="32" loading="lazy">Kotlin</li>
-                    <li><img src="./img/java.png" alt="" width="32" height="32" loading="lazy">Java</li>
-                    <li><img src="./img/spring-icon.png" alt="" width="32" height="32" loading="lazy">Spring Boot</li>
-                    <li><img src="./img/jwt-logo.png" alt="" width="32" height="32" loading="lazy">JWT</li>
-                    <li><img src="./img/csharp_original_logo_icon_146578.png" alt="" width="32" height="32" loading="lazy">C#</li>
-                    <li><img src="./img/python.png" alt="" width="32" height="32" loading="lazy">Python</li>
-                    <li><img src="./img/jetpackcompose-original-8x.png" alt="" width="32" height="32" loading="lazy">Jetpack Compose</li>
-                    <li><img src="./img/junit-logo.png" alt="" width="32" height="32" loading="lazy">JUnit</li>
-                    <li><img src="./img/mockito-icon.jpeg" alt="" width="32" height="32" loading="lazy">Mockito</li>
-                    <li><img src="./img/file_type_mongo_icon_130383.png" alt="" width="32" height="32" loading="lazy">MongoDB</li>
-                    <li><img src="./img/mysql-database.png" alt="" width="32" height="32" loading="lazy">MySQL</li>
-                    <li><img src="./img/postgresql_original_logo_icon_146391.png" alt="" width="32" height="32" loading="lazy">PostgreSQL</li>
-                    <li><img src="./img/markdown.png" alt="" width="32" height="32" loading="lazy">Markdown</li>
-                </ul>
+                    <div class="filter-bar" role="group" aria-label="Filtrar tecnologías por categoría" data-i18n-aria="skills.filterAria">
+                        <button class="filter-btn is-active" type="button" data-skill-filter="all" aria-pressed="true" data-i18n="skills.filterAll">Todo el stack</button>
+                        <button class="filter-btn" type="button" data-skill-filter="backend" aria-pressed="false" data-i18n="skills.filterBackend">Backend &amp; Datos</button>
+                        <button class="filter-btn" type="button" data-skill-filter="multi" aria-pressed="false" data-i18n="skills.filterMulti">Multiplataforma &amp; Web</button>
+                        <button class="filter-btn" type="button" data-skill-filter="tools" aria-pressed="false" data-i18n="skills.filterTools">Herramientas &amp; DevOps</button>
+                    </div>
+                </div>
 
-                <h3 class="group-title">Herramientas</h3>
-                <ul class="chips notranslate" translate="no">
-                    <li><img src="./img/github-icon.png" alt="" width="32" height="32" loading="lazy">GitHub</li>
-                    <li><img src="./img/git-icon.png" alt="" width="32" height="32" loading="lazy">Git</li>
-                    <li><img src="./img/vsc-icon.png" alt="" width="32" height="32" loading="lazy">Visual Studio</li>
-                    <li><img src="./img/intellij-idea-logo.png" alt="" width="32" height="32" loading="lazy">IntelliJ IDEA</li>
-                    <li><img src="./img/Android_Studio_icon.png" alt="" width="32" height="32" loading="lazy">Android Studio</li>
-                    <li><img src="./img/postman-logo.png" alt="" width="32" height="32" loading="lazy">Postman</li>
-                    <li><img src="./img/insomnia-logo.png" alt="" width="32" height="32" loading="lazy">Insomnia</li>
-                    <li><img src="./img/render.jpeg" alt="" width="32" height="32" loading="lazy">Render</li>
-                </ul>
+                <div class="skill-group" data-skill-group="backend">
+                    <h3 class="group-title" data-i18n="skills.g1">Backend, lenguajes y bases de datos</h3>
+                    <ul class="chips notranslate" translate="no">
+                        <li><img src="./img/file_type_kotlin_icon_130487.png" alt="" width="32" height="32" loading="lazy">Kotlin</li>
+                        <li><img src="./img/java.png" alt="" width="32" height="32" loading="lazy">Java</li>
+                        <li><img src="./img/spring-icon.png" alt="" width="32" height="32" loading="lazy">Spring Boot</li>
+                        <li><img src="./img/jwt-logo.png" alt="" width="32" height="32" loading="lazy">JWT</li>
+                        <li><img src="./img/csharp_original_logo_icon_146578.png" alt="" width="32" height="32" loading="lazy">C#</li>
+                        <li><img src="./img/python.png" alt="" width="32" height="32" loading="lazy">Python</li>
+                        <li><img src="./img/junit-logo.png" alt="" width="32" height="32" loading="lazy">JUnit</li>
+                        <li><img src="./img/mockito-icon.jpeg" alt="" width="32" height="32" loading="lazy">Mockito</li>
+                        <li><img src="./img/file_type_sql_icon_130152.png" alt="" width="32" height="32" loading="lazy">SQL</li>
+                        <li><img src="./img/postgresql_original_logo_icon_146391.png" alt="" width="32" height="32" loading="lazy">PostgreSQL</li>
+                        <li><img src="./img/mysql-database.png" alt="" width="32" height="32" loading="lazy">MySQL</li>
+                        <li><img src="./img/file_type_mongo_icon_130383.png" alt="" width="32" height="32" loading="lazy">MongoDB</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group" data-skill-group="multi">
+                    <h3 class="group-title" data-i18n="skills.g2">Multiplataforma y desarrollo web</h3>
+                    <ul class="chips notranslate" translate="no">
+                        <li><img src="./img/jetpackcompose-original-8x.png" alt="" width="32" height="32" loading="lazy">Jetpack Compose / KMP</li>
+                        <li><img src="./img/html.png" alt="" width="32" height="32" loading="lazy">HTML5</li>
+                        <li><img src="./img/css_original_logo_icon_146575.png" alt="" width="32" height="32" loading="lazy">CSS3</li>
+                        <li><img src="./img/markdown.png" alt="" width="32" height="32" loading="lazy">Markdown</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group" data-skill-group="tools">
+                    <h3 class="group-title" data-i18n="skills.g3">Herramientas, testing de APIs y despliegue</h3>
+                    <ul class="chips notranslate" translate="no">
+                        <li><img src="./img/file_type_docker_icon_130643.png" alt="" width="32" height="32" loading="lazy">Docker</li>
+                        <li><img src="./img/git-icon.png" alt="" width="32" height="32" loading="lazy">Git</li>
+                        <li><img src="./img/github-icon.png" alt="" width="32" height="32" loading="lazy">GitHub</li>
+                        <li><img src="./img/intellij-idea-logo.png" alt="" width="32" height="32" loading="lazy">IntelliJ IDEA</li>
+                        <li><img src="./img/Android_Studio_icon.png" alt="" width="32" height="32" loading="lazy">Android Studio</li>
+                        <li><img src="./img/vsc-icon.png" alt="" width="32" height="32" loading="lazy">Visual Studio</li>
+                        <li><img src="./img/postman-logo.png" alt="" width="32" height="32" loading="lazy">Postman</li>
+                        <li><img src="./img/insomnia-logo.png" alt="" width="32" height="32" loading="lazy">Insomnia</li>
+                        <li><img src="./img/render.jpeg" alt="" width="32" height="32" loading="lazy">Render</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
         <!-- Contacto -->
-        <section class="section section-alt" id="contacto">
+        <section class="section" id="contacto">
             <div class="container narrow contact">
-                <h2 class="section-title"><span>04</span> Contacto</h2>
-                <p class="about-text">¿Tienes una oferta o quieres hablar de un proyecto? Escríbeme y te respondo lo antes posible.</p>
+                <h2 class="section-title"><span>05</span> <span data-i18n="contact.title">Contacto</span></h2>
+                <p class="about-text" data-i18n="contact.desc">¿Buscas un perfil backend junior con ganas de aportar desde el primer día o quieres hablar de un proyecto? Escríbeme y te respondo lo antes posible.</p>
                 <div class="hero-actions center">
                     <a class="btn btn-primary" href="mailto:franbati1705@gmail.com">franbati1705@gmail.com</a>
-                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/francisco-josé-batista-de-los-santos-4873212b0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <button class="btn btn-ghost btn-copy" type="button" data-copy-email="franbati1705@gmail.com" data-i18n="contact.copyEmail">Copiar dirección</button>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/francisco-jos%C3%A9-batista-de-los-santos-4873212b0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="btn btn-ghost" href="https://github.com/fbatlos" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
+                <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
             </div>
         </section>
 
     </main>
 
     <footer class="site-footer">
-        <p>&copy; <span id="year">2026</span> Francisco José Batista de los Santos. Todos los derechos reservados.</p>
+        <div class="container footer-inner">
+            <p>&copy; <span id="year">2026</span> Francisco José Batista de los Santos. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+            <a class="back-to-top" href="#inicio" data-i18n="footer.top">Volver arriba ↑</a>
+        </div>
     </footer>
 
     <div id="google_translate_element" hidden></div>
-
-    <script>
-        /* Language selector: drives the Google Translate website widget through its "googtrans" cookie. */
-        (function () {
-            var select = document.getElementById('lang');
-            var SOURCE = 'es';
-
-            function readLang() {
-                var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
-                return m ? decodeURIComponent(m[1]) : SOURCE;
-            }
-
-            function setCookie(value, days) {
-                var host = location.hostname;
-                var exp = days ? '; max-age=' + days * 86400 : '; max-age=0';
-                document.cookie = 'googtrans=' + value + '; path=/' + exp;
-                document.cookie = 'googtrans=' + value + '; path=/; domain=' + host + exp;
-            }
-
-            if (select) {
-                var current = readLang();
-                if (select.querySelector('option[value="' + current + '"]')) { select.value = current; }
-
-                select.addEventListener('change', function () {
-                    if (select.value === SOURCE) {
-                        setCookie('', 0);
-                    } else {
-                        setCookie('/' + SOURCE + '/' + select.value, 365);
-                    }
-                    location.reload();
-                });
-            }
-
-            window.googleTranslateElementInit = function () {
-                new google.translate.TranslateElement({
-                    pageLanguage: SOURCE,
-                    autoDisplay: false
-                }, 'google_translate_element');
-            };
-
-            /* Only load Google's script once a translation has been chosen. */
-            if (readLang() !== SOURCE) {
-                var s = document.createElement('script');
-                s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-                s.async = true;
-                document.body.appendChild(s);
-            }
-        })();
-    </script>
-
-    <script>
-        (function () {
-            var toggle = document.querySelector('.nav-toggle');
-            var menu = document.getElementById('menu');
-            var year = document.getElementById('year');
-            if (year) { year.textContent = new Date().getFullYear(); }
-            if (!toggle || !menu) { return; }
-
-            function setOpen(open) {
-                menu.classList.toggle('open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-            }
-
-            toggle.addEventListener('click', function () {
-                setOpen(!menu.classList.contains('open'));
-            });
-            menu.addEventListener('click', function (e) {
-                if (e.target.tagName === 'A') { setOpen(false); }
-            });
-        })();
-    </script>
 </body>
 </html>

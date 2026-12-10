@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340">
+  <defs>
+    <linearGradient id="bg-tg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1322"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg-tg)"/>
+  <rect x="60" y="48" width="480" height="244" rx="16" fill="#0f172a" stroke="#1e3a5f" stroke-width="2"/>
+  <circle cx="114" cy="112" r="28" fill="#229ED9"/>
+  <path d="M100 112 L127 100 L121 126 L112 118 L106 122 L108 114 Z" fill="#ffffff"/>
+  <rect x="162" y="88" width="330" height="48" rx="12" fill="#1e293b"/>
+  <text x="182" y="117" fill="#38bdf8" font-family="monospace" font-size="15">@inline_ai_bot Resume este hilo...</text>
+  <rect x="92" y="160" width="400" height="84" rx="12" fill="#162238" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <rect x="114" y="182" width="260" height="10" rx="5" fill="#e2e8f0" opacity="0.85"/>
+  <rect x="114" y="204" width="330" height="10" rx="5" fill="#94a3b8" opacity="0.55"/>
+  <rect x="114" y="226" width="180" height="8" rx="4" fill="#38bdf8" opacity="0.6"/>
+</svg>

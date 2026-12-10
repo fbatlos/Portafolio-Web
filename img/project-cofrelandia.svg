@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340">
+  <defs>
+    <linearGradient id="bg-cofre" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg-cofre)"/>
+  <ellipse cx="300" cy="264" rx="170" ry="28" fill="#000000" opacity="0.4"/>
+  <!-- 3D Isometric Chest -->
+  <g transform="translate(300, 165)">
+    <polygon points="-85,-10 0,-52 85,-10 0,32" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+    <polygon points="-85,-10 0,32 0,92 -85,50" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+    <polygon points="85,-10 0,32 0,92 85,50" fill="#92400e" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="-12" y="18" width="24" height="30" rx="5" fill="#fde047" stroke="#78350f" stroke-width="2"/>
+    <circle cx="0" cy="31" r="4" fill="#78350f"/>
+  </g>
+  <!-- Live comment bubbles -->
+  <rect x="44" y="46" width="196" height="40" rx="20" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="64" y="71" fill="#e2e8f0" font-family="sans-serif" font-size="13">@viewer: !abrir cofre</text>
+  <rect x="364" y="54" width="192" height="40" rx="20" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="384" y="79" fill="#fda4af" font-family="sans-serif" font-size="13">TikTok Live · 3D Event</text>
+</svg>
