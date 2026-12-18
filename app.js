@@ -8,76 +8,92 @@
             'nav.homeAria': 'Inicio',
             'nav.menuAria': 'Principal',
             'nav.home': 'Inicio',
-            'nav.about': 'Sobre mí',
-            'nav.journey': 'Trayectoria',
+            'nav.cases': 'Casos de estudio',
             'nav.projects': 'Proyectos',
-            'nav.skills': 'Conocimientos',
+            'nav.stack': 'Stack',
+            'nav.journey': 'Trayectoria',
             'nav.contact': 'Contacto',
             'hero.badge': 'Disponible para Backend Junior · Java / Kotlin / C#',
             'hero.eyebrow': 'Desarrollador backend junior · DAM',
-            'hero.lead': 'Construyo APIs REST robustas, integraciones con IA y aplicaciones multiplataforma con Java, Spring Boot y Kotlin. Estudiante de Ingeniería Informática en la UHU.',
-            'hero.highlightsAria': 'Especialidades principales',
-            'hero.ctaProjects': 'Ver proyectos',
+            'hero.lead': 'Diseño APIs REST seguras con Spring Boot y Kotlin: autenticación JWT, pagos con Stripe, pruebas automatizadas y despliegue con Docker.',
+            'hero.ctaCases': 'Ver casos de estudio',
+            'hero.ctaCv': 'Descargar CV',
             'hero.ctaContact': 'Contactar',
-            'hero.copyEmail': 'Copiar email',
             'hero.socialAria': 'Redes',
             'hero.emailAria': 'Enviar correo',
             'hero.photoAlt': 'Foto de Francisco José Batista de los Santos',
-            'about.title': 'Sobre mí',
-            'about.p1': 'Desarrollador backend junior (DAM) y estudiante de Ingeniería Informática en la Universidad de Huelva (UHU), con experiencia práctica en Java, Spring Boot, Kotlin y bases de datos relacionales y NoSQL.',
-            'about.p2': 'Durante mis prácticas en el Departamento de Robótica de la Universidad de Cádiz (UCA) mantuve scripts para dispositivos embebidos trabajando bajo flujo Git.',
-            'about.p3': 'Busco una oportunidad en desarrollo backend (Java, Kotlin o C#) donde aportar mi experiencia en APIs REST seguras, arquitectura limpia y pruebas automatizadas mientras sigo creciendo profesionalmente.',
-            'about.pillar1Title': 'APIs & Seguridad',
-            'about.pillar1Desc': 'Diseño de endpoints REST con Spring Boot 3, autenticación JWT con claves RSA, documentación OpenAPI/Swagger e integración de pagos con Stripe.',
-            'about.pillar2Title': 'Multiplataforma',
-            'about.pillar2Desc': 'Aplicaciones cliente en Kotlin Multiplatform y Jetpack Compose para Android y escritorio conectadas mediante Ktor y patrón MVVM.',
-            'about.pillar3Title': 'IA & Herramientas CLI',
-            'about.pillar3Desc': 'Integración reactiva con Spring AI y Google Gemini, automatización con bots en TypeScript y utilidades CLI enfocadas a productividad.',
-            'journey.title': 'Experiencia y formación',
+            'hero.avatarRole': 'Backend · Cádiz, España',
+            'hero.codeNote': 'Ejemplo ilustrativo basado en mi API de librería.',
+            'proof.aria': 'Datos clave',
+            'proof.tests': 'tests automáticos (JUnit 5 + Mockito) en la API',
+            'proof.repos': 'repositorios públicos en GitHub',
+            'proof.stacks': 'áreas: backend, multiplataforma e IA',
+            'proof.security': 'autenticación y pagos con Stripe',
+            'cases.title': 'Casos de estudio',
+            'cases.intro': 'Tres proyectos explicados: el problema, las decisiones técnicas y lo que aprendí.',
+            'cases.problem': 'Problema',
+            'cases.decisions': 'Decisiones',
+            'cases.result': 'Resultado',
+            'cases.learned': 'Aprendí',
+            'cases.code': 'Ver código',
+            'cases.swagger': 'Swagger (puede tardar en despertar)',
+            'cases.c1Tag': 'Backend · TFG',
+            'cases.c1Title': 'LeafRead API · librería online',
+            'cases.c1Problem': 'Un backend completo para vender libros: usuarios con roles, catálogo con stock, carrito, pago real con Stripe, valoraciones y soporte.',
+            'cases.c1D1': 'JWT firmado con claves RSA y Spring Security como Resource Server.',
+            'cases.c1D2': 'Capas controller, service y repository, con manejador global de errores.',
+            'cases.c1D3': 'Reglas de negocio explícitas: solo valora quien compró el libro, una vez por libro.',
+            'cases.c1D4': 'Docker y despliegue en Render (plan gratuito: la primera petición puede tardar).',
+            'cases.c1Result': '55 tests con JUnit 5 y Mockito y documentación interactiva con Swagger.',
+            'cases.c2Tag': 'Multiplataforma · TFG',
+            'cases.c2Title': 'LeafRead · app Android y escritorio',
+            'cases.c2Problem': 'Ofrecer la misma tienda en Android y en escritorio sin duplicar el código.',
+            'cases.c2D1': 'Compose Multiplatform con MVVM y ViewModels compartidos en commonMain.',
+            'cases.c2D2': 'Ktor Client con kotlinx.serialization y autenticación JWT contra mi propia API.',
+            'cases.c2D3': 'expect/actual para lo específico de cada plataforma, que mantiene casi toda la app compartida.',
+            'cases.c2D4': 'Roles de usuario y administrador (catálogo, stock y tickets).',
+            'cases.c2Result': 'A decidir qué se comparte y qué va por plataforma, y a convivir con un backend en plan gratuito.',
+            'cases.c3Tag': 'Backend · IA',
+            'cases.c3Title': 'Motor de IA con Spring AI y Gemini',
+            'cases.c3Problem': 'Procesar texto y audio con un modelo de IA sin bloquear al cliente durante tareas largas.',
+            'cases.c3D1': 'Corrutinas de Kotlin (Dispatchers.IO) y respuesta 202 Accepted inmediata.',
+            'cases.c3D2': 'Ciclo de vida de cada tarea persistido: PENDING, PROCESSING, COMPLETED, FAILED.',
+            'cases.c3D3': 'Gemini multimodal: el audio se procesa directamente, sin motor de voz a texto externo.',
+            'cases.c3D4': 'Control de temperatura y de tokens de salida para respuestas concisas.',
+            'cases.c3Result': 'API reactiva y documentada con Swagger, lista para ejecutar en local con tu propia clave.',
+            'projects.title': 'Más proyectos',
+            'projects.p4Title': 'Launch Kit from Repo · CLI',
+            'projects.p4Desc': 'Herramienta CLI local en TypeScript que transforma un repositorio en assets de lanzamiento: imagen Open Graph, galería y borradores para Show HN, Reddit y Product Hunt. Sin servidor ni claves.',
+            'projects.p5Title': 'Cofrelandia · Juego 3D Interactivo',
+            'projects.p5Desc': 'Pueblo de Cofres: experiencia 3D en JavaScript impulsada en tiempo real por comandos y comentarios en directos de TikTok.',
+            'projects.p6Title': 'Telegram Inline AI Bot',
+            'projects.p6Desc': 'Bot de Telegram en TypeScript con consultas inline asistidas por inteligencia artificial desde cualquier chat.',
+            'projects.viewRepo': 'Ver código en GitHub',
+            'projects.viewAll': 'Ver todos mis repositorios en GitHub',
+            'skills.title': 'Stack',
+            'skills.g1': 'Backend',
+            'skills.g2': 'Datos',
+            'skills.g3': 'Calidad y APIs',
+            'skills.g4': 'Multiplataforma y web',
+            'skills.g5': 'Herramientas y despliegue',
+            'journey.title': 'Trayectoria',
+            'journey.about': 'Desarrollador backend junior (DAM) y estudiante de Ingeniería Informática en la Universidad de Huelva. Busco incorporarme a un equipo backend (Java, Kotlin o C#) donde aportar APIs REST seguras y buenas prácticas, y seguir creciendo.',
             'journey.item1Tag': 'Formación universitaria',
             'journey.item1Date': 'En curso',
             'journey.item1Title': 'Grado en Ingeniería Informática',
             'journey.item1Org': 'Universidad de Huelva (UHU)',
-            'journey.item1Desc': 'Profundizando en arquitectura de computadores, algorítmica, ingeniería del software y sistemas distribuidos.',
+            'journey.item1Desc': 'Arquitectura de computadores, algorítmica, ingeniería del software y sistemas distribuidos.',
             'journey.item2Tag': 'Prácticas profesionales',
-            'journey.item2Date': 'UCA',
-            'journey.item2Title': 'Desarrollador en Prácticas · Robótica',
+            'journey.item2Date': 'Abr – Jun 2025',
+            'journey.item2Title': 'Prácticas en Desarrollo de Software · Robótica',
             'journey.item2Org': 'Universidad de Cádiz · Departamento de Robótica',
-            'journey.item2Desc': 'Mantenimiento y evolución de scripts para dispositivos embebidos en entorno colaborativo con control de versiones Git.',
-            'journey.item3Tag': 'Titulación Superior',
+            'journey.item2Desc': 'Scripts en Python para el control de robots y dispositivos embebidos, trabajo con Git en equipo y documentación de los módulos para futuros estudiantes.',
+            'journey.item3Tag': 'Ciclo superior',
+            'journey.item3Date': '2023 – 2025',
             'journey.item3Title': 'Desarrollo de Aplicaciones Multiplataforma',
-            'journey.item3Org': 'Proyecto Final (TFG): Librería Online Full-Stack',
-            'journey.item3Desc': 'Desarrollo completo de backend en Kotlin + Spring Boot 3 + MongoDB + Stripe y cliente Android/Desktop en Kotlin Multiplatform.',
-            'projects.title': 'Proyectos',
-            'projects.filterAria': 'Filtrar proyectos por categoría',
-            'projects.filterAll': 'Todos (6)',
-            'projects.filterBackend': 'Backend & APIs',
-            'projects.filterMulti': 'Multiplataforma',
-            'projects.filterAi': 'IA & Bots',
-            'projects.filterTools': 'CLI & 3D',
-            'projects.p1Title': 'TFG · API REST de Librería Online',
-            'projects.p1Desc': 'Backend RESTful completo para gestión de catálogo, pedidos, autenticación JWT con firma RSA, pagos con Stripe, MongoDB y documentación Swagger.',
-            'projects.p2Title': 'TFG · App Multiplataforma (Android + Desktop)',
-            'projects.p2Desc': 'Cliente multiplataforma construido con Kotlin y Compose Multiplatform, arquitectura MVVM, consumo de API con Ktor y autenticación JWT.',
-            'projects.p3Title': 'Backend Reactivo con Spring AI & Gemini',
-            'projects.p3Desc': 'Servicio backend robusto y reactivo con Spring Boot 3, Kotlin y Java 21 diseñado para integrar capacidades de IA mediante Spring AI y Google Gemini.',
-            'projects.p4Title': 'Launch Kit from Repo · CLI',
-            'projects.p4Desc': 'Herramienta CLI local en TypeScript que transforma cualquier repositorio en assets de lanzamiento: imagen Open Graph, galería y borradores para Show HN, Reddit y Product Hunt.',
-            'projects.p5Title': 'Cofrelandia · Juego 3D Interactivo',
-            'projects.p5Desc': 'Pueblo de Cofres: experiencia 3D en JavaScript impulsada en tiempo real por comandos y comentarios en directos de TikTok.',
-            'projects.p6Title': 'Telegram Inline AI Bot',
-            'projects.p6Desc': 'Bot de Telegram en TypeScript con soporte para consultas inline asistidas por inteligencia artificial directamente desde cualquier chat.',
-            'projects.viewRepo': 'Ver código en GitHub',
-            'projects.viewAll': 'Ver todos mis repositorios en GitHub',
-            'skills.title': 'Conocimientos',
-            'skills.filterAria': 'Filtrar tecnologías por categoría',
-            'skills.filterAll': 'Todo el stack',
-            'skills.filterBackend': 'Backend & Datos',
-            'skills.filterMulti': 'Multiplataforma & Web',
-            'skills.filterTools': 'Herramientas & DevOps',
-            'skills.g1': 'Backend, lenguajes y bases de datos',
-            'skills.g2': 'Multiplataforma y desarrollo web',
-            'skills.g3': 'Herramientas, testing de APIs y despliegue',
+            'journey.item3Org': 'Proyecto final (TFG): librería online full-stack',
+            'journey.item3Desc': 'Backend en Kotlin, Spring Boot 3, MongoDB y Stripe, y cliente Android y escritorio en Kotlin Multiplatform.',
+            'journey.cv': 'Descargar CV en PDF',
             'contact.title': 'Contacto',
             'contact.desc': '¿Buscas un perfil backend junior con ganas de aportar desde el primer día o quieres hablar de un proyecto? Escríbeme y te respondo lo antes posible.',
             'contact.copyEmail': 'Copiar dirección',
@@ -98,76 +114,92 @@
             'nav.homeAria': 'Home',
             'nav.menuAria': 'Main navigation',
             'nav.home': 'Home',
-            'nav.about': 'About',
-            'nav.journey': 'Experience',
+            'nav.cases': 'Case studies',
             'nav.projects': 'Projects',
-            'nav.skills': 'Skills',
+            'nav.stack': 'Stack',
+            'nav.journey': 'Experience',
             'nav.contact': 'Contact',
             'hero.badge': 'Open to Junior Backend roles · Java / Kotlin / C#',
             'hero.eyebrow': 'Junior Backend Developer · DAM',
-            'hero.lead': 'I build reliable REST APIs, AI integrations, and cross-platform apps with Java, Spring Boot, and Kotlin. Computer Science undergraduate at UHU.',
-            'hero.highlightsAria': 'Core specialties',
-            'hero.ctaProjects': 'View projects',
+            'hero.lead': 'I design secure REST APIs with Spring Boot and Kotlin: JWT authentication, Stripe payments, automated tests and Docker deployment.',
+            'hero.ctaCases': 'View case studies',
+            'hero.ctaCv': 'Download CV',
             'hero.ctaContact': 'Get in touch',
-            'hero.copyEmail': 'Copy email',
             'hero.socialAria': 'Social links',
             'hero.emailAria': 'Send email',
             'hero.photoAlt': 'Portrait of Francisco José Batista de los Santos',
-            'about.title': 'About me',
-            'about.p1': 'Junior Backend Developer (DAM) and Computer Science undergraduate at the University of Huelva (UHU), with hands-on experience in Java, Spring Boot, Kotlin, and both relational and NoSQL databases.',
-            'about.p2': 'During my internship at the Robotics Department of the University of Cádiz (UCA), I maintained embedded-device scripts under a collaborative Git workflow.',
-            'about.p3': 'I am looking for a Junior Backend Developer role (Java, Kotlin, or C#) where I can contribute with secure REST APIs, clean architecture, and automated testing while continuing to grow.',
-            'about.pillar1Title': 'APIs & Security',
-            'about.pillar1Desc': 'REST endpoint design with Spring Boot 3, RSA-signed JWT authentication, OpenAPI/Swagger docs, and Stripe payment integration.',
-            'about.pillar2Title': 'Cross-Platform',
-            'about.pillar2Desc': 'Client apps built with Kotlin Multiplatform and Jetpack Compose for Android and Desktop using Ktor Client and MVVM.',
-            'about.pillar3Title': 'AI & CLI Tooling',
-            'about.pillar3Desc': 'Reactive backend services powered by Spring AI and Google Gemini, TypeScript Telegram bots, and developer CLI utilities.',
-            'journey.title': 'Experience & Education',
-            'journey.item1Tag': 'University Degree',
-            'journey.item1Date': 'In progress',
-            'journey.item1Title': 'B.Sc. in Computer Engineering',
-            'journey.item1Org': 'University of Huelva (UHU)',
-            'journey.item1Desc': 'Focused on computer architecture, algorithms, software engineering, and distributed systems.',
-            'journey.item2Tag': 'Internship',
-            'journey.item2Date': 'UCA',
-            'journey.item2Title': 'Software Developer Intern · Robotics',
-            'journey.item2Org': 'University of Cádiz · Robotics Department',
-            'journey.item2Desc': 'Maintained and improved embedded-device scripts in a collaborative team workflow using Git.',
-            'journey.item3Tag': 'Higher Vocational Diploma',
-            'journey.item3Title': 'Cross-Platform Application Development (DAM)',
-            'journey.item3Org': 'Capstone Project: Full-Stack Online Bookstore',
-            'journey.item3Desc': 'End-to-end development of a Kotlin + Spring Boot 3 + MongoDB + Stripe backend alongside an Android/Desktop Kotlin Multiplatform client.',
-            'projects.title': 'Projects',
-            'projects.filterAria': 'Filter projects by category',
-            'projects.filterAll': 'All (6)',
-            'projects.filterBackend': 'Backend & APIs',
-            'projects.filterMulti': 'Cross-Platform',
-            'projects.filterAi': 'AI & Bots',
-            'projects.filterTools': 'CLI & 3D',
-            'projects.p1Title': 'Capstone · Online Bookstore REST API',
-            'projects.p1Desc': 'Full RESTful backend for catalog and order management featuring RSA-signed JWT auth, Stripe payments, MongoDB persistence, and Swagger docs.',
-            'projects.p2Title': 'Capstone · Cross-Platform App (Android + Desktop)',
-            'projects.p2Desc': 'Multiplatform client built with Kotlin and Compose Multiplatform, MVVM architecture, Ktor networking, and JWT authentication.',
-            'projects.p3Title': 'Reactive Backend with Spring AI & Gemini',
-            'projects.p3Desc': 'Robust reactive backend service built with Spring Boot 3, Kotlin, and Java 21 integrating AI capabilities via Spring AI and Google Gemini.',
+            'hero.avatarRole': 'Backend · Cádiz, Spain',
+            'hero.codeNote': 'Illustrative example based on my bookstore API.',
+            'proof.aria': 'Key facts',
+            'proof.tests': 'automated tests (JUnit 5 + Mockito) in the API',
+            'proof.repos': 'public repositories on GitHub',
+            'proof.stacks': 'areas: backend, cross-platform and AI',
+            'proof.security': 'authentication and Stripe payments',
+            'cases.title': 'Case studies',
+            'cases.intro': 'Three projects explained: the problem, the technical decisions and what I learned.',
+            'cases.problem': 'Problem',
+            'cases.decisions': 'Decisions',
+            'cases.result': 'Outcome',
+            'cases.learned': 'What I learned',
+            'cases.code': 'View code',
+            'cases.swagger': 'Swagger (may take a while to wake up)',
+            'cases.c1Tag': 'Backend · Capstone',
+            'cases.c1Title': 'LeafRead API · online bookstore',
+            'cases.c1Problem': 'A complete backend to sell books: role-based users, catalog with stock, cart, real Stripe payments, reviews and support.',
+            'cases.c1D1': 'JWT signed with RSA keys and Spring Security as a Resource Server.',
+            'cases.c1D2': 'Controller, service and repository layers with a global error handler.',
+            'cases.c1D3': 'Explicit business rules: only buyers can review a book, once per book.',
+            'cases.c1D4': 'Docker and deployment on Render (free tier: the first request may be slow).',
+            'cases.c1Result': '55 tests with JUnit 5 and Mockito, and interactive Swagger documentation.',
+            'cases.c2Tag': 'Cross-platform · Capstone',
+            'cases.c2Title': 'LeafRead · Android and desktop app',
+            'cases.c2Problem': 'Offer the same store on Android and desktop without duplicating code.',
+            'cases.c2D1': 'Compose Multiplatform with MVVM and shared ViewModels in commonMain.',
+            'cases.c2D2': 'Ktor Client with kotlinx.serialization and JWT authentication against my own API.',
+            'cases.c2D3': 'expect/actual for platform-specific parts, keeping almost the whole app shared.',
+            'cases.c2D4': 'User and administrator roles (catalog, stock and tickets).',
+            'cases.c2Result': 'How to decide what to share versus what stays per platform, and how to live with a free-tier backend.',
+            'cases.c3Tag': 'Backend · AI',
+            'cases.c3Title': 'AI engine with Spring AI and Gemini',
+            'cases.c3Problem': 'Process text and audio with an AI model without blocking the client during long tasks.',
+            'cases.c3D1': 'Kotlin coroutines (Dispatchers.IO) and an immediate 202 Accepted response.',
+            'cases.c3D2': 'Persisted task lifecycle: PENDING, PROCESSING, COMPLETED, FAILED.',
+            'cases.c3D3': 'Multimodal Gemini: audio is processed directly, with no external speech-to-text engine.',
+            'cases.c3D4': 'Temperature and output-token limits for concise answers.',
+            'cases.c3Result': 'A reactive API documented with Swagger, ready to run locally with your own key.',
+            'projects.title': 'More projects',
             'projects.p4Title': 'Launch Kit from Repo · CLI',
-            'projects.p4Desc': 'Local TypeScript CLI that turns any repository into launch assets: Open Graph image, gallery, and Show HN, Reddit, and Product Hunt drafts.',
+            'projects.p4Desc': 'Local TypeScript CLI that turns a repository into launch assets: Open Graph image, gallery, and Show HN, Reddit and Product Hunt drafts. No server, no keys.',
             'projects.p5Title': 'Cofrelandia · Interactive 3D Game',
             'projects.p5Desc': 'Chest Village: a 3D JavaScript web experience driven in real time by TikTok Live viewer comments and commands.',
             'projects.p6Title': 'Telegram Inline AI Bot',
-            'projects.p6Desc': 'TypeScript Telegram bot supporting inline AI-assisted queries directly inside any conversation.',
+            'projects.p6Desc': 'TypeScript Telegram bot with inline AI-assisted queries from any chat.',
             'projects.viewRepo': 'View code on GitHub',
             'projects.viewAll': 'View all repositories on GitHub',
-            'skills.title': 'Skills & Stack',
-            'skills.filterAria': 'Filter technologies by category',
-            'skills.filterAll': 'Full stack',
-            'skills.filterBackend': 'Backend & Data',
-            'skills.filterMulti': 'Cross-Platform & Web',
-            'skills.filterTools': 'Tools & DevOps',
-            'skills.g1': 'Backend, languages & databases',
-            'skills.g2': 'Cross-platform & web development',
-            'skills.g3': 'Tooling, API testing & deployment',
+            'skills.title': 'Stack',
+            'skills.g1': 'Backend',
+            'skills.g2': 'Data',
+            'skills.g3': 'Quality & APIs',
+            'skills.g4': 'Cross-platform & web',
+            'skills.g5': 'Tooling & deployment',
+            'journey.title': 'Experience',
+            'journey.about': 'Junior Backend Developer (DAM) and Computer Science undergraduate at the University of Huelva. I am looking to join a backend team (Java, Kotlin or C#) where I can contribute secure REST APIs and good practices while I keep growing.',
+            'journey.item1Tag': 'University degree',
+            'journey.item1Date': 'In progress',
+            'journey.item1Title': 'B.Sc. in Computer Engineering',
+            'journey.item1Org': 'University of Huelva (UHU)',
+            'journey.item1Desc': 'Computer architecture, algorithms, software engineering and distributed systems.',
+            'journey.item2Tag': 'Internship',
+            'journey.item2Date': 'Apr – Jun 2025',
+            'journey.item2Title': 'Software Development Internship · Robotics',
+            'journey.item2Org': 'University of Cádiz · Robotics Department',
+            'journey.item2Desc': 'Python scripts to control robots and embedded devices, teamwork with Git, and documentation of the modules for future interns.',
+            'journey.item3Tag': 'Higher vocational diploma',
+            'journey.item3Date': '2023 – 2025',
+            'journey.item3Title': 'Cross-Platform Application Development (DAM)',
+            'journey.item3Org': 'Capstone project: full-stack online bookstore',
+            'journey.item3Desc': 'Backend in Kotlin, Spring Boot 3, MongoDB and Stripe, plus an Android and desktop client in Kotlin Multiplatform.',
+            'journey.cv': 'Download CV (PDF)',
             'contact.title': 'Contact',
             'contact.desc': 'Looking for a junior backend developer ready to contribute from day one, or want to discuss a project? Send me a message and I will reply promptly.',
             'contact.copyEmail': 'Copy email address',
@@ -187,6 +219,7 @@
     var SOURCE = 'es';
     var currentLang = SOURCE;
     var copyTimers = [];
+    var repoRender = null;
 
     function clearCopyStates() {
         for (var i = 0; i < copyTimers.length; i++) {
@@ -261,6 +294,7 @@
         } catch (e) {}
 
         updateThemeButtonLabel();
+        if (repoRender) { repoRender(); }
     }
 
     function updateThemeButtonLabel() {
@@ -444,46 +478,6 @@
         }
     }
 
-    /* Interactive Filters for Projects & Skills */
-    function initFilters() {
-        var projectBtns = document.querySelectorAll('[data-project-filter]');
-        var projectCards = document.querySelectorAll('#project-grid .card');
-
-        for (var i = 0; i < projectBtns.length; i++) {
-            projectBtns[i].addEventListener('click', function () {
-                var filter = this.getAttribute('data-project-filter');
-                for (var b = 0; b < projectBtns.length; b++) {
-                    var active = projectBtns[b] === this;
-                    projectBtns[b].classList.toggle('is-active', active);
-                    projectBtns[b].setAttribute('aria-pressed', String(active));
-                }
-                for (var c = 0; c < projectCards.length; c++) {
-                    var cats = (projectCards[c].getAttribute('data-category') || '').split(' ');
-                    var show = filter === 'all' || cats.indexOf(filter) !== -1;
-                    projectCards[c].classList.toggle('is-hidden', !show);
-                }
-            });
-        }
-
-        var skillBtns = document.querySelectorAll('[data-skill-filter]');
-        var skillGroups = document.querySelectorAll('[data-skill-group]');
-
-        for (var s = 0; s < skillBtns.length; s++) {
-            skillBtns[s].addEventListener('click', function () {
-                var filter = this.getAttribute('data-skill-filter');
-                for (var b = 0; b < skillBtns.length; b++) {
-                    var active = skillBtns[b] === this;
-                    skillBtns[b].classList.toggle('is-active', active);
-                    skillBtns[b].setAttribute('aria-pressed', String(active));
-                }
-                for (var g = 0; g < skillGroups.length; g++) {
-                    var group = skillGroups[g].getAttribute('data-skill-group');
-                    skillGroups[g].classList.toggle('is-hidden', filter !== 'all' && group !== filter);
-                }
-            });
-        }
-    }
-
     /* Copy Email Action */
     function initCopyEmail() {
         var buttons = document.querySelectorAll('[data-copy-email]');
@@ -535,7 +529,7 @@
     /* Subtle scroll reveal */
     function initReveal() {
         if (!('IntersectionObserver' in window)) { return; }
-        var targets = document.querySelectorAll('.pillar-card, .timeline-card, .card, .skill-group');
+        var targets = document.querySelectorAll('.case, .proof-item, .bento-tile, .timeline-card, .card');
         var observer = new IntersectionObserver(function (entries) {
             for (var i = 0; i < entries.length; i++) {
                 if (entries[i].isIntersecting) {
@@ -551,10 +545,67 @@
         }
     }
 
+    /* Live repo metadata from the public GitHub API (cached 1h, silent fallback) */
+    function initRepoMeta() {
+        var nodes = document.querySelectorAll('[data-repo]');
+        if (!nodes.length || !window.fetch) { return; }
+        var KEY = 'portfolio-repos-v1';
+
+        var lastRepos = null;
+        repoRender = function () { if (lastRepos) { render(lastRepos); } };
+
+        function render(repos) {
+            lastRepos = repos;
+            var lang = currentLang === 'en' ? 'en' : 'es';
+            var fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { month: 'short', year: 'numeric' });
+            for (var i = 0; i < nodes.length; i++) {
+                var r = repos[nodes[i].getAttribute('data-repo')];
+                if (!r) { continue; }
+                nodes[i].textContent = '';
+                if (r.language) {
+                    var l = document.createElement('span');
+                    l.textContent = r.language;
+                    nodes[i].appendChild(l);
+                }
+                var u = document.createElement('span');
+                u.textContent = (lang === 'en' ? 'Updated ' : 'Actualizado ') + fmt.format(new Date(r.pushed_at));
+                nodes[i].appendChild(u);
+                nodes[i].hidden = false;
+            }
+        }
+
+        var cached = null;
+        try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+        if (cached && Date.now() - cached.t < 3600000) {
+            var savedPub = null;
+            try { savedPub = localStorage.getItem('portfolio-pub'); } catch (e) {}
+            var stat = document.getElementById('stat-repos');
+            if (stat && savedPub) { stat.textContent = savedPub; }
+            render(cached.d);
+            return;
+        }
+
+        fetch('https://api.github.com/users/fbatlos/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
+            .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+            .then(function (list) {
+                var map = {};
+                var statEl = document.getElementById('stat-repos');
+                var pub = 0;
+                for (var i = 0; i < list.length; i++) {
+                    map[list[i].name] = { language: list[i].language, pushed_at: list[i].pushed_at };
+                    if (!list[i].private && !list[i].fork) { pub++; }
+                }
+                if (statEl && pub > 0) { statEl.textContent = String(pub); try { localStorage.setItem('portfolio-pub', String(pub)); } catch (e) {} }
+                try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: map })); } catch (e) {}
+                render(map);
+            })
+            .catch(function () { /* offline or rate-limited: leave the cards as they are */ });
+    }
+
     initTheme();
     initLanguage();
     initNavigation();
-    initFilters();
     initCopyEmail();
     initReveal();
+    initRepoMeta();
 })();
