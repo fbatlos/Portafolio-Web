@@ -11,7 +11,7 @@
  },
  "servers": [
   {
-   "url": "https://api-tfg.onrender.com",
+   "url": "https://api-tfg-libreria.onrender.com",
    "description": "Generated server url"
   }
  ],
@@ -1702,11 +1702,6 @@
       "type": "string",
       "description": "Repetición de la contraseña para confirmación",
       "example": "Password123!"
-     },
-     "rol": {
-      "type": "string",
-      "description": "Rol del usuario",
-      "example": "USER"
      }
     },
     "required": [
