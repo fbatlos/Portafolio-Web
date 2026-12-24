@@ -1,0 +1,1916 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "API LeafRead",
+  "description": "Documentación de la API para gestión de libros, valoraciones, compras, tickets...",
+  "contact": {
+   "name": "Francisco José Batista de los Santos",
+   "email": "franbati1705@gmail.com"
+  },
+  "version": "2.4"
+ },
+ "servers": [
+  {
+   "url": "https://api-tfg.onrender.com",
+   "description": "Generated server url"
+  }
+ ],
+ "tags": [
+  {
+   "name": "Libros",
+   "description": "Operaciones relacionadas con los libros disponibles en la tienda"
+  },
+  {
+   "name": "Compras",
+   "description": "Operaciones relacionadas con las compras y pagos de libros"
+  },
+  {
+   "name": "ticket",
+   "description": "Operaciones relacionadas con las dudas de los usuarios"
+  },
+  {
+   "name": "Valoraciones",
+   "description": "Operaciones relacionadas con valoraciones de libros"
+  },
+  {
+   "name": "Usuarios",
+   "description": "Operaciones relacionadas con usuarios"
+  },
+  {
+   "name": "Avatares",
+   "description": "Operaciones relacionadas con los avatares de usuario"
+  }
+ ],
+ "paths": {
+  "/usuarios/direccion": {
+   "put": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Añadir dirección",
+    "description": "Añade una dirección a la cuenta del usuario autenticado",
+    "operationId": "addDireccion",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Direccion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Eliminar dirección",
+    "description": "Elimina una dirección de la cuenta del usuario autenticado",
+    "operationId": "deleteDireccion",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Direccion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/cesta": {
+   "get": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Obtener cesta de compra",
+    "description": "Devuelve la cesta actual del usuario autenticado",
+    "operationId": "getCesta",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ItemCompra"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Actualizar libros en la cesta",
+    "description": "Actualiza la lista de libros en la cesta del usuario",
+    "operationId": "updateItemCompra",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/ItemCompra"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Añadir libro a la cesta",
+    "description": "Añade un libro a la cesta del usuario",
+    "operationId": "addItemCompra",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCompra"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Vaciar la cesta",
+    "description": "Elimina todos los libros de la cesta del usuario",
+    "operationId": "removeAllCompra",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/usuarios/avatar": {
+   "put": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Actualizar avatar",
+    "description": "Actualiza el avatar del usuario autenticado",
+    "operationId": "updateAvatar",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "string"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/libros/admin/libros/{id}": {
+   "put": {
+    "tags": [
+     "Libros"
+    ],
+    "summary": "Actualizar un libro (admin)",
+    "description": "Permite a un administrador actualizar los datos de un libro existente por su ID",
+    "operationId": "putLibro",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Libro"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Libros"
+    ],
+    "summary": "Eliminar un libro (admin)",
+    "description": "Permite a un administrador eliminar un libro existente por su ID",
+    "operationId": "deleteLibro",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/valoracion/poblar": {
+   "post": {
+    "tags": [
+     "Valoraciones"
+    ],
+    "summary": "Generar valoraciones de prueba",
+    "description": "Genera valoraciones aleatorias de prueba en la base de datos (solo para testing y para que existan datoss con los que trabajar)",
+    "operationId": "poblarValoraciones",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/valoracion/add": {
+   "post": {
+    "tags": [
+     "Valoraciones"
+    ],
+    "summary": "Añadir una valoración",
+    "description": "Permite a un usuario autenticado añadir una nueva valoración a un libro",
+    "operationId": "addValoracion",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Valoracion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/register": {
+   "post": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Registrar un nuevo usuario",
+    "description": "Crea un nuevo usuario y devuelve un token de autenticación",
+    "operationId": "insert",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UsuarioRegisterDTO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/login": {
+   "post": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Iniciar sesión",
+    "description": "Autentica un usuario existente y devuelve un token JWT",
+    "operationId": "login",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginUsuarioDTO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/favoritos/{libroId}": {
+   "post": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Añadir libro favorito",
+    "description": "Añade un libro a los favoritos del usuario",
+    "operationId": "addFavorite",
+    "parameters": [
+     {
+      "name": "libroId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Eliminar libro favorito",
+    "description": "Elimina un libro de los favoritos del usuario",
+    "operationId": "removeFavorite",
+    "parameters": [
+     {
+      "name": "libroId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ticket/enviar": {
+   "post": {
+    "tags": [
+     "ticket"
+    ],
+    "summary": "Envia un ticket",
+    "operationId": "enviar",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Ticket"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Ticket"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/libros/admin/libro": {
+   "post": {
+    "tags": [
+     "Libros"
+    ],
+    "summary": "Añadir un libro (admin)",
+    "description": "Permite a un administrador añadir un nuevo libro a la tienda",
+    "operationId": "addLibro",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Libro"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/compra/ticket": {
+   "post": {
+    "tags": [
+     "Compras"
+    ],
+    "summary": "Registrar ticket de compra",
+    "description": "Comprueba el pago en Stripe y registra la compra y el stock. Repetir la llamada no duplica nada",
+    "operationId": "addTicketCompra",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/compra/checkout": {
+   "post": {
+    "tags": [
+     "Compras"
+    ],
+    "summary": "Crear sesión de checkout",
+    "description": "Inicia una sesión de pago en Stripe con los datos de la compra",
+    "operationId": "crearCheckoutSession",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Compra"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/compra/actualizar-stock": {
+   "post": {
+    "tags": [
+     "Compras"
+    ],
+    "summary": "Realizar compra y actualizar stock",
+    "description": "Equivale a registrar el ticket: solo tiene efecto si Stripe confirma el pago",
+    "operationId": "realizarCompra",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/valoracion/{libro_id}": {
+   "get": {
+    "tags": [
+     "Valoraciones"
+    ],
+    "summary": "Obtener valoraciones de un libro",
+    "description": "Devuelve todas las valoraciones asociadas a un libro dado por su ID",
+    "operationId": "getValoraciones",
+    "parameters": [
+     {
+      "name": "libro_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Valoracion"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/valoracion/mis-valoraciones": {
+   "get": {
+    "tags": [
+     "Valoraciones"
+    ],
+    "summary": "Obtener mis valoraciones",
+    "description": "Devuelve todas las valoraciones realizadas por el usuario autenticado",
+    "operationId": "getMisValoraciones",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Valoracion"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/usuario": {
+   "get": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Obtener datos del usuario autenticado",
+    "description": "Devuelve la información del usuario actual",
+    "operationId": "getUsuario",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UsuarioDTO"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/favoritos": {
+   "get": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Obtener favoritos",
+    "description": "Devuelve la lista de libros favoritos del usuario autenticado",
+    "operationId": "getFavoritos",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ticket/admin/tickets": {
+   "get": {
+    "tags": [
+     "ticket"
+    ],
+    "summary": "Obtiene todos los tickets si es admin",
+    "operationId": "getAllTickets",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Ticket"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/libros": {
+   "get": {
+    "tags": [
+     "Libros"
+    ],
+    "summary": "Listar libros",
+    "description": "Devuelve todos los libros disponibles, pudiendo filtrar opcionalmente por categoría y/o autor",
+    "operationId": "listarLibros",
+    "parameters": [
+     {
+      "name": "categoria",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "autor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Libro"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/libros/buscar": {
+   "get": {
+    "tags": [
+     "Libros"
+    ],
+    "summary": "Buscar libros",
+    "description": "Permite buscar libros por coincidencia de nombre o atributos relacionados",
+    "operationId": "buscarLibros",
+    "parameters": [
+     {
+      "name": "query",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Libro"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/compra/tickets": {
+   "get": {
+    "tags": [
+     "Compras"
+    ],
+    "summary": "Obtener tickets de compra del usuario",
+    "description": "Devuelve todos los tickets de compra asociados al usuario autenticado",
+    "operationId": "obtenerTickets",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Compra"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/compra/estado/{sessionId}": {
+   "get": {
+    "tags": [
+     "Compras"
+    ],
+    "summary": "Obtener estado de pago",
+    "description": "Devuelve el estado actual de una sesión de pago en Stripe usando su ID",
+    "operationId": "obtenerEstadoPago",
+    "parameters": [
+     {
+      "name": "sessionId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/compra/admin/tickets": {
+   "get": {
+    "tags": [
+     "Compras"
+    ],
+    "summary": "Obtener todas las compras (admin)",
+    "description": "Devuelve todas las compras registradas en el sistema. Solo para administradores",
+    "operationId": "obtenerAllCompras",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Compra"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/avatar/miAvatar/{idAvatar}": {
+   "get": {
+    "tags": [
+     "Avatares"
+    ],
+    "summary": "Obtener avatar por ID",
+    "description": "Recupera los detalles de un avatar concreto a partir de su ID.",
+    "operationId": "getAvatar",
+    "parameters": [
+     {
+      "name": "idAvatar",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Avatar"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/avatar/allAvatares": {
+   "get": {
+    "tags": [
+     "Avatares"
+    ],
+    "summary": "Obtener todos los avatares",
+    "description": "Devuelve la lista completa de avatares disponibles en la aplicación.",
+    "operationId": "getAllAvatar",
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Avatar"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/valoracion/eliminar/{idValoracion}": {
+   "delete": {
+    "tags": [
+     "Valoraciones"
+    ],
+    "summary": "Eliminar una valoración",
+    "description": "Elimina una valoración existente por su ID (solo si pertenece al usuario autenticado)",
+    "operationId": "removeValoracion",
+    "parameters": [
+     {
+      "name": "idValoracion",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usuarios/cesta/{libroId}": {
+   "delete": {
+    "tags": [
+     "Usuarios"
+    ],
+    "summary": "Eliminar libro de la cesta",
+    "description": "Elimina un libro concreto de la cesta del usuario",
+    "operationId": "removeItemCompra",
+    "parameters": [
+     {
+      "name": "libroId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/ticket/admin/ticket/{idTicket}": {
+   "delete": {
+    "tags": [
+     "ticket"
+    ],
+    "summary": "Elimina un ticket",
+    "operationId": "deleteTicket",
+    "parameters": [
+     {
+      "name": "idTicket",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ErrorRespuesta": {
+    "type": "object",
+    "properties": {
+     "message": {
+      "type": "string"
+     },
+     "uri": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "message",
+     "uri"
+    ]
+   },
+   "Direccion": {
+    "type": "object",
+    "description": "Modelo que representa una dirección postal.",
+    "properties": {
+     "calle": {
+      "type": "string",
+      "description": "Calle de la dirección",
+      "example": "Calle Mayor"
+     },
+     "num": {
+      "type": "string",
+      "description": "Número de la calle",
+      "example": 123
+     },
+     "municipio": {
+      "type": "string",
+      "description": "Municipio o ciudad",
+      "example": "Madrid"
+     },
+     "provincia": {
+      "type": "string",
+      "description": "Provincia o región",
+      "example": "Madrid"
+     }
+    },
+    "required": [
+     "calle",
+     "municipio",
+     "num",
+     "provincia"
+    ]
+   },
+   "ItemCompra": {
+    "type": "object",
+    "description": "Modelo que representa un item dentro de una compra.",
+    "properties": {
+     "libro": {
+      "$ref": "#/components/schemas/LibroDTO",
+      "description": "Información del libro comprado"
+     },
+     "cantidad": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Cantidad de unidades compradas",
+      "example": 2
+     }
+    },
+    "required": [
+     "cantidad",
+     "libro"
+    ]
+   },
+   "LibroDTO": {
+    "type": "object",
+    "description": "Data Transfer Object para representar información básica de un libro",
+    "properties": {
+     "get_id": {
+      "type": "string",
+      "description": "Identificador único del libro",
+      "example": "64b2e1f7a1234c56789d0ef1"
+     },
+     "titulo": {
+      "type": "string",
+      "description": "Título del libro",
+      "example": "El Quijote"
+     },
+     "precio": {
+      "type": "number",
+      "format": "double",
+      "description": "Precio del libro",
+      "example": 19.99
+     },
+     "moneda": {
+      "type": "string",
+      "description": "Moneda en la que se expresa el precio",
+      "example": "EUR"
+     }
+    },
+    "required": [
+     "moneda",
+     "precio",
+     "titulo"
+    ]
+   },
+   "Libro": {
+    "type": "object",
+    "description": "Modelo que representa un libro.",
+    "properties": {
+     "get_id": {
+      "type": "string",
+      "description": "Identificador único del libro",
+      "example": "60d5f483d8d6d12f4c8c4f56"
+     },
+     "titulo": {
+      "type": "string",
+      "description": "Título del libro",
+      "example": "El Quijote"
+     },
+     "autores": {
+      "type": "array",
+      "description": "Lista de autores del libro",
+      "example": [
+       "Miguel de Cervantes"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "descripcion": {
+      "type": "string",
+      "description": "Descripción del libro",
+      "example": "Una novela clásica española..."
+     },
+     "precio": {
+      "type": "number",
+      "format": "double",
+      "description": "Precio del libro",
+      "example": 19.99
+     },
+     "moneda": {
+      "type": "string",
+      "description": "Moneda en la que está el precio",
+      "example": "EUR"
+     },
+     "imagen": {
+      "type": "string",
+      "description": "URL o path de la imagen de portada",
+      "example": "https://ejemplo.com/portada.jpg"
+     },
+     "enlaceEbook": {
+      "type": "string",
+      "description": "Enlace al ebook",
+      "example": "https://ejemplo.com/ebook.pdf"
+     },
+     "isbn13": {
+      "type": "string",
+      "description": "ISBN-13 del libro",
+      "example": 9781234567897
+     },
+     "categorias": {
+      "type": "array",
+      "description": "Categorías o géneros del libro",
+      "example": [
+       "Novela",
+       "Clásico"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "valoracionMedia": {
+      "type": "number",
+      "format": "double",
+      "description": "Valoración media del libro",
+      "example": 4.5
+     },
+     "stock": {
+      "$ref": "#/components/schemas/Stock",
+      "description": "Información del stock del libro"
+     }
+    },
+    "required": [
+     "autores",
+     "categorias",
+     "stock"
+    ]
+   },
+   "Stock": {
+    "type": "object",
+    "description": "Información del stock de un libro",
+    "properties": {
+     "tipo": {
+      "type": "string",
+      "description": "Tipo de stock del libro",
+      "enum": [
+       "DISPONIBLE",
+       "AGOTADO",
+       "PREVENTA"
+      ],
+      "example": "DISPONIBLE"
+     },
+     "numero": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Cantidad disponible en stock",
+      "example": 10
+     }
+    },
+    "required": [
+     "numero",
+     "tipo"
+    ]
+   },
+   "Valoracion": {
+    "type": "object",
+    "description": "Entidad que representa una valoración de un libro realizada por un usuario",
+    "properties": {
+     "get_id": {
+      "type": "string",
+      "description": "Identificador único de la valoración",
+      "example": "64b2e1f7a1234c56789d0ef1"
+     },
+     "libroid": {
+      "type": "string",
+      "description": "Identificador del libro valorado",
+      "example": 9781234567897
+     },
+     "usuarioName": {
+      "type": "string",
+      "description": "Nombre de usuario que realiza la valoración",
+      "example": "juan123"
+     },
+     "valoracion": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Puntuación otorgada al libro (por ejemplo de 1 a 5)",
+      "example": 4
+     },
+     "comentario": {
+      "type": "string",
+      "description": "Comentario o reseña que acompaña la valoración",
+      "example": "Muy buen libro, lo recomiendo."
+     },
+     "fecha": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha y hora en que se realizó la valoración",
+      "example": "2025-06-07T12:34:56"
+     }
+    },
+    "required": [
+     "comentario",
+     "fecha",
+     "libroid",
+     "usuarioName",
+     "valoracion"
+    ]
+   },
+   "UsuarioRegisterDTO": {
+    "type": "object",
+    "description": "DTO para el registro de un nuevo usuario",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "Nombre de usuario",
+      "example": "nuevoUsuario"
+     },
+     "email": {
+      "type": "string",
+      "description": "Correo electrónico del usuario",
+      "example": "usuario@example.com"
+     },
+     "password": {
+      "type": "string",
+      "description": "Contraseña del usuario",
+      "example": "Password123!"
+     },
+     "passwordRepeat": {
+      "type": "string",
+      "description": "Repetición de la contraseña para confirmación",
+      "example": "Password123!"
+     },
+     "rol": {
+      "type": "string",
+      "description": "Rol del usuario",
+      "example": "USER"
+     }
+    },
+    "required": [
+     "email",
+     "password",
+     "passwordRepeat",
+     "username"
+    ]
+   },
+   "AuthResponse": {
+    "type": "object",
+    "description": "Respuesta de autenticación que contiene el token JWT y la información del usuario.",
+    "properties": {
+     "token": {
+      "type": "string",
+      "description": "Token JWT generado tras autenticación exitosa",
+      "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+     },
+     "user": {
+      "$ref": "#/components/schemas/UsuarioInterfazDTO",
+      "description": "Información básica del usuario autenticado"
+     }
+    },
+    "required": [
+     "token",
+     "user"
+    ]
+   },
+   "UsuarioInterfazDTO": {
+    "type": "object",
+    "description": "DTO para mostrar información básica del usuario",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "Nombre de usuario",
+      "example": "usuario123"
+     },
+     "rol": {
+      "type": "string",
+      "description": "Rol del usuario",
+      "example": "USER"
+     }
+    },
+    "required": [
+     "username"
+    ]
+   },
+   "LoginUsuarioDTO": {
+    "type": "object",
+    "description": "DTO para las credenciales de login de usuario",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "Nombre de usuario para autenticación",
+      "example": "usuario123"
+     },
+     "password": {
+      "type": "string",
+      "description": "Contraseña del usuario",
+      "example": "P@ssw0rd!"
+     }
+    },
+    "required": [
+     "password",
+     "username"
+    ]
+   },
+   "Ticket": {
+    "type": "object",
+    "properties": {
+     "get_id": {
+      "type": "string"
+     },
+     "userName": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "titulo": {
+      "type": "string"
+     },
+     "cuerpo": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "cuerpo",
+     "email",
+     "titulo",
+     "userName"
+    ]
+   },
+   "Compra": {
+    "type": "object",
+    "description": "Modelo que representa una compra realizada por un usuario.",
+    "properties": {
+     "usuarioName": {
+      "type": "string",
+      "description": "Nombre de usuario que realizó la compra",
+      "example": "johndoe"
+     },
+     "items": {
+      "type": "array",
+      "description": "Lista de items comprados",
+      "items": {
+       "$ref": "#/components/schemas/ItemCompra"
+      }
+     },
+     "fechaCompra": {
+      "type": "string",
+      "description": "Fecha en la que se realizó la compra",
+      "example": "2024-06-07"
+     },
+     "direccion": {
+      "$ref": "#/components/schemas/Direccion",
+      "description": "Dirección de envío para la compra"
+     }
+    },
+    "required": [
+     "direccion",
+     "fechaCompra",
+     "items",
+     "usuarioName"
+    ]
+   },
+   "UsuarioDTO": {
+    "type": "object",
+    "description": "DTO con los datos completos del usuario",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "Nombre de usuario",
+      "example": "usuario123"
+     },
+     "email": {
+      "type": "string",
+      "description": "Correo electrónico del usuario",
+      "example": "usuario@example.com"
+     },
+     "direccion": {
+      "type": "array",
+      "description": "Lista de direcciones del usuario",
+      "items": {
+       "$ref": "#/components/schemas/Direccion"
+      }
+     },
+     "librosfav": {
+      "type": "array",
+      "description": "Lista de IDs de libros favoritos",
+      "items": {
+       "type": "string"
+      }
+     },
+     "avatar": {
+      "type": "string",
+      "description": "ID del avatar asociado al usuario",
+      "example": "68402c80be43b505fe8a2c78"
+     },
+     "rol": {
+      "type": "string",
+      "description": "Rol del usuario",
+      "example": "USER"
+     }
+    },
+    "required": [
+     "avatar",
+     "direccion",
+     "email",
+     "librosfav",
+     "username"
+    ]
+   },
+   "Avatar": {
+    "type": "object",
+    "description": "Modelo que representa un avatar de usuario.",
+    "properties": {
+     "get_id": {
+      "type": "string",
+      "description": "Identificador único del avatar",
+      "example": "663c8d2f7c08c03c55d6b26e"
+     },
+     "filename": {
+      "type": "string",
+      "description": "Nombre del archivo de imagen",
+      "example": "avatar1.png"
+     },
+     "mimeType": {
+      "type": "string",
+      "description": "Tipo MIME del archivo de imagen",
+      "example": "image/png"
+     },
+     "data": {
+      "type": "string",
+      "format": "byte",
+      "description": "Contenido binario de la imagen codificado en base64"
+     }
+    },
+    "required": [
+     "data",
+     "filename",
+     "mimeType"
+    ]
+   }
+  }
+ }
+}
