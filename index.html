@@ -227,6 +227,7 @@
                             <dt data-i18n="cases.decisions">Decisiones</dt>
                             <dd>
                                 <ul class="case-list">
+                                    <li data-i18n="cases.c1D0">Kotlin sobre la JVM (Java 17), con librerías del ecosistema Java: Spring Boot, Spring Security y el SDK de Stripe.</li>
                                     <li data-i18n="cases.c1D1">JWT firmado con claves RSA y Spring Security como Resource Server.</li>
                                     <li data-i18n="cases.c1D2">Capas controller, service y repository, con manejador global de errores.</li>
                                     <li data-i18n="cases.c1D3">Reglas de negocio explícitas: solo valora quien compró el libro, una vez por libro.</li>
@@ -274,7 +275,7 @@
                                     <li data-i18n="cases.c2D1">Compose Multiplatform con MVVM y ViewModels compartidos en commonMain.</li>
                                     <li data-i18n="cases.c2D2">Ktor Client con kotlinx.serialization y autenticación JWT contra mi propia API.</li>
                                     <li data-i18n="cases.c2D3">expect/actual para lo específico de cada plataforma, que mantiene casi toda la app compartida.</li>
-                                    <li data-i18n="cases.c2D4">Roles de usuario y administrador (catálogo, stock y tickets).</li>
+                                    <li data-i18n="cases.c2D4">Diseño propio adaptable, con modo claro y oscuro, y 28 tests sobre la lógica compartida.</li>
                                 </ul>
                             </dd>
                             <dt data-i18n="cases.learned">Aprendí</dt>
@@ -286,6 +287,11 @@
                         </p>
                     </div>
                     <div class="case-visual">
+                        <figure class="case-shots">
+                            <img class="shot-desktop" src="./img/leafread-escritorio.webp" width="1200" height="800" loading="lazy" decoding="async" alt="LeafRead en escritorio: portada con la selección de libros">
+                            <img class="shot-mobile" src="./img/leafread-movil.webp" width="420" height="908" loading="lazy" decoding="async" alt="LeafRead en tamaño móvil y modo oscuro: ficha de Drácula">
+                            <figcaption data-i18n="cases.c2Shot">Las mismas pantallas en escritorio y en tamaño móvil.</figcaption>
+                        </figure>
                         <svg class="diagram notranslate" translate="no" viewBox="0 0 520 270" role="img" aria-label="Diagrama: commonMain con pantallas, ViewModels y Ktor se comparte entre androidMain y desktopMain y consume la API de LeafRead">
                             <rect class="dg-group" x="10" y="14" width="330" height="242" rx="14"/><text class="dg-title" x="175" y="36" text-anchor="middle">Código compartido</text>
                             <rect class="dg-box dg-accent" x="30" y="50" width="290" height="92" rx="10"/><text class="dg-text" x="175" y="78" text-anchor="middle">commonMain</text><text class="dg-sub" x="175" y="98" text-anchor="middle">Pantallas · ViewModels (MVVM)</text><text class="dg-sub" x="175" y="118" text-anchor="middle">Ktor Client · navegación</text>
