@@ -1316,6 +1316,39 @@ body {
     border: 1px solid var(--border);
 }
 
+.case-shots {
+    position: relative;
+    margin: 0 0 22px;
+    padding-bottom: 26px;
+}
+
+.case-shots img {
+    display: block;
+    height: auto;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+}
+
+.shot-desktop {
+    width: 92%;
+    border-radius: 10px;
+}
+
+.shot-mobile {
+    position: absolute;
+    right: 0;
+    bottom: 42px;
+    width: 24%;
+    border-radius: 12px;
+}
+
+.case-shots figcaption {
+    max-width: 72%;
+    margin-top: 14px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
 .diagram {
     display: block;
     width: 100%;
