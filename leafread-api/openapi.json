@@ -399,51 +399,19 @@
     }
    }
   },
-  "/valoracion/poblar": {
-   "post": {
-    "tags": [
-     "Valoraciones"
-    ],
-    "summary": "Generar valoraciones de prueba",
-    "description": "Genera valoraciones aleatorias de prueba en la base de datos (solo para testing y para que existan datoss con los que trabajar)",
-    "operationId": "poblarValoraciones",
-    "responses": {
-     "500": {
-      "description": "Internal Server Error",
-      "content": {
-       "*/*": {
-        "schema": {
-         "$ref": "#/components/schemas/ErrorRespuesta"
-        }
-       }
-      }
-     },
-     "200": {
-      "description": "OK",
-      "content": {
-       "*/*": {
-        "schema": {
-         "type": "string"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
   "/valoracion/add": {
    "post": {
     "tags": [
      "Valoraciones"
     ],
     "summary": "Añadir una valoración",
-    "description": "Permite a un usuario autenticado añadir una nueva valoración a un libro",
+    "description": "Permite a un usuario autenticado opinar una vez sobre un libro que ha comprado",
     "operationId": "addValoracion",
     "requestBody": {
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/Valoracion"
+        "$ref": "#/components/schemas/ValoracionRequest"
        }
       }
      },
@@ -1422,6 +1390,58 @@
      }
     }
    }
+  },
+  "/valoracion/{idValoracion}": {
+   "put": {
+    "tags": [
+     "Valoraciones"
+    ],
+    "summary": "Editar una valoración",
+    "description": "Cambia la nota y el comentario de una valoración propia",
+    "operationId": "editValoracion",
+    "parameters": [
+     {
+      "name": "idValoracion",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ValoracionUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "500": {
+      "description": "Internal Server Error",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorRespuesta"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "OK",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Valoracion"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -1669,6 +1689,11 @@
       "format": "date-time",
       "description": "Fecha y hora en que se realizó la valoración",
       "example": "2025-06-07T12:34:56"
+     },
+     "editada": {
+      "type": "boolean",
+      "description": "Indica si el autor la ha modificado después de publicarla",
+      "example": false
      }
     },
     "required": [
@@ -1904,6 +1929,54 @@
      "data",
      "filename",
      "mimeType"
+    ]
+   },
+   "ValoracionRequest": {
+    "type": "object",
+    "description": "Datos para publicar una valoración",
+    "properties": {
+     "libroid": {
+      "type": "string",
+      "description": "Identificador del libro",
+      "example": "6b2d3338557fa1efc0e583a6"
+     },
+     "valoracion": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Puntuación de 1 a 5",
+      "example": 4
+     },
+     "comentario": {
+      "type": "string",
+      "description": "Comentario de 4 a 1000 caracteres",
+      "example": "Muy buen libro, lo recomiendo."
+     }
+    },
+    "required": [
+     "comentario",
+     "libroid",
+     "valoracion"
+    ]
+   },
+   "ValoracionUpdate": {
+    "type": "object",
+    "description": "Datos para editar una valoración propia",
+    "properties": {
+     "valoracion": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Puntuación de 1 a 5",
+      "example": 4
+     },
+     "comentario": {
+      "type": "string",
+      "description": "Comentario de 4 a 1000 caracteres",
+      "example": "Muy buen libro, lo recomiendo."
+     }
+    },
+    "required": [
+     "comentario",
+     "valoracion"
     ]
    }
   }
